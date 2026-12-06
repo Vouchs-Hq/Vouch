@@ -149,8 +149,26 @@ fn claim(env, buyer, review_id);                        // rating-neutral reward
 | POST | `/reviews/text` | Store review text, returns the hash to put on-chain |
 | GET | `/widget/:merchantId` | Public data for the embeddable widget |
 | POST | `/webhooks` | Register a merchant webhook |
+| GET | `/auth/config`, `/auth/me` | Wallet setup values and the signed-in account |
+| POST | `/merchants`, `PATCH /merchants/:id` | Create or update your profile after on-chain registration |
+| POST | `/receipts`, `GET /receipts` | Record a checkout payment, list your receipts |
+| GET | `/receipts/:id?verify=true` | Receipt proof, optionally confirmed against Soroban RPC |
+| POST | `/reviews` | Record a review the buyer signed on-chain (one per receipt) |
+| GET | `/reviews/:id`, `/reviews/:id/history` | One review with receipt proof, and its edit history |
+| PATCH | `/reviews/:id` | Record a buyer edit, previous state kept as a revision |
+| POST | `/reviews/:id/replies` | Record a merchant reply |
+| POST | `/reviews/:id/report` | Flag a review for the moderation queue |
+| POST | `/reviews/:id/reward-claims` | Record a rating-neutral reward claim |
+| GET/PATCH/DELETE | `/webhooks/:id`, `/webhooks/:id/deliveries`, `/webhooks/:id/test` | Manage endpoints, inspect deliveries, send a test |
+| GET | `/moderation/queue`, `/moderation/reviews` | Moderation queue and hidden reviews (`x-admin-key`) |
+| PATCH | `/moderation/flags/:id`, `/moderation/reviews/:id` | Hide or restore a review (`x-admin-key`) |
+| GET | `/moderation/rules` | Public review rules |
+| GET/POST | `/indexer/status`, `/indexer/sync` | Indexer progress and a manual sync pass (`x-admin-key`) |
+| GET | `/health` | Liveness, database and indexer status |
 
-Swagger docs are served at `http://localhost:4000/docs`.
+Swagger docs are served at `http://localhost:4000/docs`. Endpoints marked
+`x-admin-key` take the key from `ADMIN_API_KEY`; everything else either is
+public or takes a SEP-10 session token (`Authorization: Bearer …`).
 
 ## Getting started
 

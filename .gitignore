@@ -10,6 +10,9 @@ examples/*/target/
 
 # Build artifacts
 /dist/
+node_modules/
+apps/*/dist/
+*.tsbuildinfo
 *.pdb
 *.profraw
 
@@ -19,6 +22,11 @@ examples/*/target/
 *.swp
 *.swo
 *~
+
+# Secrets and local env
+.env
+.env.local
+apps/*/.env
 
 # OS
 .DS_Store
